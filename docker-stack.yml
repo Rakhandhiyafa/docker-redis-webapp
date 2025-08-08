@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  webapp:
+    build: .
+    ports:
+      - "5000:5000"
+    depends_on:
+      - redis
+    secrets:
+      - redis_password
+    networks:
+      - app-network
+    environment:
+      - FLASK_ENV=development
+
+  redis:
+    image: redis:7-alpine
+    command: sh -c 'redis-server --requirepass "$(cat /run/secrets/redis_password)"'
+    secrets:
+      - redis_password
+    volumes:
+      - redis-data:/data
+    networks:
+      - app-network
+    ports:
+      - "6379:6379"  # Untuk debugging
+
+secrets:
+  redis_password:
+    file: ./redis_password.txt
+
+volumes:
+  redis-data:
+
+networks:
+  app-network:
+    driver: bridge

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Docker Secret Demo</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .status { padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .connected { background-color: #d4edda; border: 1px solid #c3e6cb; color: #155724; }
+        .error { background-color: #f8d7da; border: 1px solid #f5c6cb; color: #721c24; }
+        .message { background-color: #f8f9fa; padding: 10px; margin: 5px 0; border-left: 3px solid #007bff; }
+        form { margin: 20px 0; }
+        input[type="text"] { width: 300px; padding: 8px; }
+        button { padding: 8px 16px; margin: 5px; }
+    </style>
+</head>
+<body>
+    <h1>🔒 Docker Secret Demo - Redis Web App</h1>
+    
+    <div class="status connected">
+        Status: {{ status }}
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="status connected">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <h2>Tambah Pesan Baru</h2>
+    <form method="POST" action="/add">
+        <input type="text" name="message" placeholder="Masukkan pesan Anda..." required>
+        <button type="submit">Tambah Pesan</button>
+    </form>
+
+    <h2>Daftar Pesan (Total: {{ messages|length }})</h2>
+    <button onclick="location.href='/clear'" style="background-color: #dc3545; color: white;">Hapus Semua Pesan</button>
+    
+    <div>
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">{{ loop.index }}. {{ message }}</div>
+            {% endfor %}
+        {% else %}
+            <p>Belum ada pesan tersimpan.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
